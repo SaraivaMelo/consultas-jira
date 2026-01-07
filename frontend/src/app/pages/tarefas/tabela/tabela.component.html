@@ -1,0 +1,111 @@
+
+<div class="totalizador">
+    <i class="material-icons mat-primary text-primary ">grid_view</i>
+    <h3 class="title-tarefas">Total de Tarefas</h3>
+    <span class="budge">({{ dataSource.data.length }})</span>
+</div>
+
+<div class="container">
+    <table mat-table  [dataSource]="dataSource" class="mat-elevation-z8"> 
+
+        <ng-container matColumnDef="projeto">
+            <th mat-header-cell *matHeaderCellDef>Projeto</th>
+            <td mat-cell *matCellDef="let item">{{ item.projeto }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="tarefa">
+            <th mat-header-cell *matHeaderCellDef>N° da Tarefa</th>
+            <td mat-cell *matCellDef="let item" >{{ item.num_tarefa }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="descricao">
+            <th mat-header-cell *matHeaderCellDef>Descrição</th>
+            <td mat-cell *matCellDef="let item">{{ item.desc_tarefa}}</td>
+        </ng-container>
+
+         <ng-container matColumnDef="modulo">
+            <th mat-header-cell *matHeaderCellDef>Módulo</th>
+            <td mat-cell *matCellDef="let item">{{ item.modulo }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="tipo">
+            <th mat-header-cell *matHeaderCellDef>Tipo de Tarefa</th>
+            <td mat-cell  *matCellDef="let item"  class="mat-cell-tipo">
+            <span [ngClass]="{
+                'colorRed': ['Erro em Produção', 'Erro de Interface', 'Otimização de Desempenho'].includes(item.tipo_tarefa),
+                
+                'colorOrange': ['Erro de Validação Interna', 'Gap de Funcionalidade'].includes(item.tipo_tarefa),
+
+                'colorGreen': ['Migrações de dados', 'Nova funcionalidade'].includes(item.tipo_tarefa),
+
+                'colorPurple': ['Epico', 'Extração na Base de Dados'].includes(item.tipo_tarefa),
+
+                'colorBlue': ['Aprimoramento', 'Teste Automatizado', 'Sugestão de Melhoria', 'Ajuste de Segurança', 'Erro de Usabilidade',
+                'Tarefa (não usar)', 'Refactoring'].includes(item.tipo_tarefa)
+
+            }">{{ item.tipo_tarefa }} </span></td>
+        </ng-container>
+
+        <ng-container matColumnDef="prioridade">
+            <th mat-header-cell *matHeaderCellDef>Proridade</th>
+            <td mat-cell *matCellDef="let item" class="mat-cell-prioridade">
+            <span [ngClass]="{
+                'erro-prod': item.prioridade === 'Mais Alta',
+                'prioridade-media': item.prioridade === 'Média',
+                'aprimoramento': item.prioridade === 'Baixa'
+
+            }">{{ item.prioridade }}</span></td>
+        </ng-container>
+
+        <ng-container matColumnDef="dev">
+            <th mat-header-cell *matHeaderCellDef>Desenvolvedor</th>
+            <td mat-cell *matCellDef="let item">{{ item.desenvolvedor }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="criada">
+            <th mat-header-cell *matHeaderCellDef>Criada em</th>
+            <td mat-cell *matCellDef="let item">{{ item.criada_em }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="atualizada">
+            <th mat-header-cell *matHeaderCellDef>Atualizada em</th>
+            <td mat-cell *matCellDef="let item">{{ item.atualizado_em }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="resolvida">
+            <th mat-header-cell *matHeaderCellDef>Resolvida em</th>
+            <td mat-cell *matCellDef="let item">{{ item.resolvido_em }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let item">{{ item.status }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="sprint">
+            <th mat-header-cell *matHeaderCellDef>Sprint</th>
+            <td mat-cell *matCellDef="let item">{{ item.sprint }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="suporte">
+            <th mat-header-cell *matHeaderCellDef>Suporte</th>
+            <td mat-cell *matCellDef="let item">{{ item.nome_do_suporte }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cliente">
+            <th mat-header-cell *matHeaderCellDef>Cliente</th>
+            <td mat-cell *matCellDef="let item">{{ item.cliente }}</td>
+        </ng-container>
+
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    <mat-paginator  #paginator
+        [length]="dataSource.data.length"
+        [pageSize]="10"
+        showFirstLastButtons>
+    </mat-paginator>
+</div> 
+

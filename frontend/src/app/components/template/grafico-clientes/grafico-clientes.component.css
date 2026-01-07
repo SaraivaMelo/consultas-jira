@@ -1,0 +1,21 @@
+.title-grafico-cliente{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem ;
+    margin: 20px 12px;
+
+}
+
+.title-grafico-cliente h3 {
+    font-size: 1.125rem;
+    font-weight: 400;
+    color: #1a202c;
+    margin: 0;
+}
+
+.container-chart{
+    position: relative;
+    height: 400px;
+    min-width: 500px;
+    width: 100%;
+}

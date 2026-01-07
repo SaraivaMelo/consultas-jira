@@ -1,0 +1,84 @@
+<form>
+    <div class="container">
+        <!-- Primeiro bloco de filtros  -->
+
+        <div class="multi-filtros-container-1 row">
+
+            <div class="col-4 search-container">
+                <div class="search-div">
+                    <label>Buscar</label>
+                    <input matInput placeholder="Buscar por n° da tarefa, cliente ou descrição..." #searchBox
+                        type="text" (input)="onMultChange(searchBox.value)">
+                </div>
+            </div>
+
+            <div class="col-4 data-container">
+
+                <div class="row">
+                    <label>Data Inicial</label>
+                    <div class="col-auto date-input">
+                        <input matInput [matDatepicker]="pickerInicio" placeholder="Selecione a data"
+                            (dateChange)="onDataInicioChange($event.value)">
+                        <mat-datepicker-toggle matSuffix [for]="pickerInicio"></mat-datepicker-toggle>
+                        <mat-datepicker #pickerInicio></mat-datepicker>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <label>Data Final</label>
+                    <div class="col-auto date-input">
+                        <input matInput [matDatepicker]="pickerFinal" placeholder="Selecione a data"
+                            (dateChange)="onDataFimChange($event.value)">
+                        <mat-datepicker-toggle matSuffix [for]="pickerFinal"></mat-datepicker-toggle>
+                        <mat-datepicker #pickerFinal></mat-datepicker>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-4">
+                <label>Por cliente</label>
+                <select class="form-select" (change)="onClienteChange($event)">
+                    <option value="">Selecione</option>
+                    <option *ngFor="let cliente of clienteOptions" [value]="cliente">
+                        {{ cliente | slice:0:25 }}
+                    </option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- Segundo bloco de filtros  -->
+
+        <div class="multi-filtros-container-2 row">
+
+            <div class="col-4 select-container">
+                <label>Por Atendente</label>
+                <select class="form-select" (change)="onSuporteChange($event)">
+                    <option value="">Selecione</option>
+                    <option *ngFor="let suporte of suporteOptions" [value]="suporte">
+                        {{ suporte }}
+                    </option>
+                </select>
+            </div>
+
+            <div class="col-4 select-container">
+                <label>Por Desenvolvedor</label>
+                <select class="form-select" (change)="onDevChange($event)">
+                    <option value="">Selecione</option>
+                    <option *ngFor="let dev of devOptions" [value]="dev"> {{ dev }}</option>
+                </select>
+            </div>
+
+            <div class="col-4 select-container">
+                <label>Por Tipo</label>
+                <select class="form-select" (change)="onTipoChange($event)">
+                    <option value="">Selecione</option>
+                    <option *ngFor="let tipo of tipoOptions" [value]="tipo"> {{ tipo }}</option>
+                </select>
+            </div>
+
+        </div>
+
+    </div>
+</form>

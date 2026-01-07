@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+env/
+venv/
+*.sqlite3
+.pytest_cache/
+.ipynb_checkpoints/
+node_modules/
+dist/
+.angular/
+package-lock.json
+*.log
+.vscode/
+*.swp
+.DS_Store
+.env
+backend/app/data/Jira.csv

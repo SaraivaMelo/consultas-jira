@@ -1,0 +1,30 @@
+table{
+    margin-top: 30px;
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    border: 1px solid #ccc;
+}
+
+th.mat-header-cell{
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    padding: 12px;
+    background-color: #fafafa;
+
+}
+
+
+td.mat-cell{
+    padding: 10px 12px;
+    vertical-align: middle;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+.mat-column-totalTarefas, .mat-column-cliente{
+  text-align: center;      
+}

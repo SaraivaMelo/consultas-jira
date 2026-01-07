@@ -1,0 +1,29 @@
+<div class="container mt-4">
+    <app-filtros 
+    [devOptions]="devOptions"
+    [clienteOptions]="clienteOptions"
+    [suporteOptions]="suporteOptions"
+    [tipoOptions]="tipoOptions"
+    (filtersChanged)="onFiltersChanged($event)"
+    ></app-filtros>
+    
+    <div *ngIf="loading">
+        <app-loading></app-loading>
+    </div>
+
+    <div *ngIf="!loading">
+
+        <app-tabela [task]="tasks"></app-tabela>
+        
+        <div class="containerTables">
+            <app-tabela-dev [tasks]="tasks"></app-tabela-dev>
+            <app-tabela-clientes [tasks]="tasks"></app-tabela-clientes>
+        </div>
+
+        <div class="containerGraficos">
+            <app-grafico-dev [data]="devTotals"></app-grafico-dev>
+            <app-grafico-clientes [data]="clienteTotals"></app-grafico-clientes>
+        </div>
+
+    </div>
+</div>

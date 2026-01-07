@@ -1,0 +1,24 @@
+.header{
+    display: flex;
+    align-items: center;
+    background: #fff;
+}
+
+
+.container{
+    display: flex;
+}
+.container .logo{
+    max-height: 32px;
+}
+
+
+.title-header{
+    padding-left: 15px;
+    align-items: center;
+    display: inline-flex;
+    gap: 6px;
+}
+.title-header i.material-icons{
+    color: #1976d2;
+}

@@ -1,0 +1,23 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { GraficoClientesComponent } from './grafico-clientes.component';
+
+describe('GraficoClientesComponent', () => {
+  let component: GraficoClientesComponent;
+  let fixture: ComponentFixture<GraficoClientesComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [ GraficoClientesComponent ]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(GraficoClientesComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

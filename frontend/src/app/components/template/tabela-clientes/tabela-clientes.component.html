@@ -1,0 +1,21 @@
+<div class="container">
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+        <ng-container matColumnDef="cliente">
+            <th mat-header-cell *matHeaderCellDef>Cliente</th>
+            <td mat-cell *matCellDef="let item ">{{ item.cliente}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="totalTarefas">
+            <th mat-header-cell *matHeaderCellDef>Total de Tarefas</th>
+            <td mat-cell *matCellDef="let item ">{{ item.totalTarefas}}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+    <mat-paginator #paginator
+        [length]="dataSource.data.length"
+        [pageSize]="10"
+        showFirstLastButtons>
+    </mat-paginator>
+</div>
